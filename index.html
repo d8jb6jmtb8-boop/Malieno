@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour toi ma Princess ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap"
+rel="stylesheet">
+
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    color: #5b1020;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #fffafa 0%,
+            #ffffff 45%,
+            #f7e9ed 100%
+        );
+
+}
+
+
+/* =========================
+   MUSIQUE
+========================= */
+
+#musicButton {
+
+    position: fixed;
+
+    top: 20px;
+
+    right: 20px;
+
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9b2344,
+            #5b1020
+        );
+
+    color: white;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(
+            91,
+            16,
+            32,
+            0.25
+        );
+
+    transition:
+        0.3s ease;
+
+}
+
+#musicButton:hover {
+
+    transform:
+        translateY(-2px)
+        scale(1.03);
+
+}
+
+#musicButton.playing {
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b1020,
+            #3d0915
+        );
+
+}
+
+
+/* =========================
+   FOND ANIMÉ
+========================= */
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.heart {
+
+    position: absolute;
+
+    bottom: -50px;
+
+    color:
+        rgba(
+            127,
+            24,
+            48,
+            0.15
+        );
+
+    animation:
+        floatHeart
+        linear
+        infinite;
+
+}
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.intro-text {
+
+    font-size: 23px;
+
+    color: #75404d;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* =========================
+   LETTRE FLOTTANTE
+========================= */
+
+.letter {
+
+    width: 190px;
+
+    height: 150px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    animation:
+        floatingLetter
+        2.5s
+        ease-in-out
+        infinite;
+
+    filter:
+        drop-shadow(
+            0 15px 25px
+            rgba(
+                91,
+                16,
+                32,
+                0.2
+            )
+        );
+
+}
+
+@keyframes floatingLetter {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-2deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-15px)
+            rotate(2deg);
+
+    }
+
+}
+
+.envelope {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8e5e9
+        );
+
+    border:
+        2px solid
+        #9b2344;
+
+    border-radius: 10px;
+
+}
+
+.envelope::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 0;
+
+    height: 0;
+
+    border-left:
+        93px solid transparent;
+
+    border-right:
+        93px solid transparent;
+
+    border-top:
+        75px solid
+        #9b2344;
+
+}
+
+.envelope::after {
+
+    content: "❤️";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    font-size: 38px;
+
+}
+
+.letter-label {
+
+    margin-top: 30px;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 40px;
+
+    color: #7f1830;
+
+}
+
+.click-text {
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    color: #75404d;
+
+    animation:
+        pulse
+        1.5s
+        infinite;
+
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+
+        opacity: 0.6;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================
+   PAGES
+========================= */
+
+.page {
+
+    min-height: 100vh;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.page.active {
+
+    display: flex;
+
+    animation:
+        fadeIn
+        0.8s
+        ease;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================
+   CONTENU
+========================= */
+
+.content {
+
+    width: 100%;
+
+    max-width: 680px;
+
+    text-align: center;
+
+}
+
+.title {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(
+            48px,
+            12vw,
+            90px
+        );
+
+    color: #7f1830;
+
+    margin-bottom: 25px;
+
+}
+
+.subtitle {
+
+    font-size: 23px;
+
+    color: #75404d;
+
+    margin-bottom: 35px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================
+   CARTE
+========================= */
+
+.card {
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.94
+        );
+
+    border:
+        1px solid
+        #ead1d6;
+
+    border-radius: 30px;
+
+    padding: 45px 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(
+            91,
+            16,
+            32,
+            0.12
+        );
+
+    backdrop-filter:
+        blur(15px);
+
+}
+
+.card h2 {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 50px;
+
+    color: #7f1830;
+
+    margin-bottom: 25px;
+
+}
+
+.card p {
+
+    font-size: 21px;
+
+    line-height: 1.8;
+
+    color: #59343c;
+
+}
+
+
+/* =========================
+   COEUR
+========================= */
+
+.beauty {
+
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+    animation:
+        heartbeat
+        1.5s
+        infinite;
+
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.12);
+
+    }
+
+}
+
+
+/* =========================
+   BOUTONS
+========================= */
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+}
+
+button {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition:
+        all 0.3s ease;
+
+}
+
+.primary {
+
+    color: white;
+
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9b2344,
+            #5b1020
+        );
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            91,
+            16,
+            32,
+            0.2
+        );
+
+}
+
+.primary:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+}
+
+.secondary {
+
+    color: #7f1830;
+
+    background: white;
+
+    border:
+        2px solid
+        #8f1d39;
+
+}
+
+.secondary:hover {
+
+    background: #fff4f6;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =========================
+   MESSAGE CACHÉ
+========================= */
+
+.hidden-message {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff5f7,
+            #fffafa
+        );
+
+    border:
+        1px solid
+        #efd5db;
+
+    font-size: 20px;
+
+    line-height: 1.7;
+
+    color: #6d2437;
+
+}
+
+
+/* =========================
+   REFUS
+========================= */
+
+.refusal {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background: #fff5f7;
+
+    color: #6d2437;
+
+    font-size: 19px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================
+   DATES
+========================= */
+
+.date-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            1fr
+        );
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+.date-option {
+
+    padding: 25px 15px;
+
+    border-radius: 20px;
+
+    background: #fffafa;
+
+    border:
+        1px solid
+        #ead1d6;
+
+    cursor: pointer;
+
+    transition:
+        all 0.3s ease;
+
+}
+
+.date-option:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            91,
+            16,
+            32,
+            0.12
+        );
+
+}
+
+.date-icon {
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+
+}
+
+.date-option strong {
+
+    display: block;
+
+    color: #7f1830;
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final-title {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(
+            50px,
+            12vw,
+            85px
+        );
+
+    color: #7f1830;
+
+    margin-bottom: 25px;
+
+}
+
+.signature {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 42px;
+
+    color: #8f1d39;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (
+    max-width: 550px
+) {
+
+    #musicButton {
+
+        top: 15px;
+
+        right: 15px;
+
+        font-size: 16px;
+
+        padding: 10px 16px;
+
+    }
+
+    .card {
+
+        padding: 35px 20px;
+
+    }
+
+    .card h2 {
+
+        font-size: 42px;
+
+    }
+
+    .card p {
+
+        font-size: 19px;
+
+    }
+
+    .date-options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MUSIQUE
+========================= -->
+
+<audio
+    id="music"
+    loop
+    preload="auto">
+
+    <source
+        src="musique.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<button
+    id="musicButton"
+    onclick="activateMusic()">
+
+    🎵 Activer la musique
+
+</button>
+
+
+<!-- =========================
+     FOND
+========================= -->
+
+<div
+    class="background"
+    id="background">
+</div>
+
+
+<!-- =========================
+     LETTRE DE DÉPART
+========================= -->
+
+<section
+    class="intro"
+    id="intro">
+
+    <p class="intro-text">
+
+        J'ai préparé quelque chose
+        spécialement pour toi...
+
+    </p>
+
+
+    <div
+        class="letter"
+        onclick="openLetter()">
+
+        <div class="envelope"></div>
+
+    </div>
+
+
+    <div class="letter-label">
+
+        Pour ma Princess 👑
+
+    </div>
+
+
+    <div class="click-text">
+
+        Touche la lettre pour l'ouvrir 👆🏼❤️
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 1
+========================= -->
+
+<section
+    class="page"
+    id="page1">
+
+    <div class="content">
+
+        <div class="beauty">
+
+            👑❤️
+
+        </div>
+
+
+        <h1 class="title">
+
+            Pour toi ma Princess
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Une petite chose que j'aimerais
+            te dire avec beaucoup de sincérité...
+
+        </p>
+
+
+        <div class="card">
+
+            <h2>
+
+                Une beauté rare
+
+            </h2>
+
+
+            <p>
+
+                Princess, il faut quand même
+                que je te dise quelque chose...
+
+                <br><br>
+
+                Tu as vraiment un physique
+                de déesse. ✨
+
+                <br><br>
+
+                Tu possèdes cette beauté qui
+                attire naturellement les regards,
+                mais surtout une présence
+                qu'on ne peut pas facilement oublier.
+
+                <br><br>
+
+                Franchement, tu es magnifique. ❤️
+
+            </p>
+
+
+            <div class="buttons">
+
+                <button
+                    class="primary"
+                    onclick="showPage('page2')">
+
+                    Continuer ❤️
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 2
+========================= -->
+
+<section
+    class="page"
+    id="page2">
+
+    <div class="content">
+
+        <div class="card">
+
+            <h2>
+
+                Mais j'aimerais juste...
+
+            </h2>
+
+
+            <p>
+
+                Je ne veux pas changer qui tu es,
+                parce que tu es unique.
+
+                <br><br>
+
+                Mais il y a juste une petite chose
+                que j'aimerais te demander...
+
+            </p>
+
+
+            <div class="buttons">
+
+                <button
+                    class="secondary"
+                    onclick="showAdvice()">
+
+                    Mais j'aimerais juste
+                    que tu changes un truc
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="hidden-message"
+                id="advice">
+
+                J'aimerais plus que tu changes
+                ton comportement envers moi.
+
+                <br><br>
+
+                Sois un peu moins agressive
+                et plus douce.
+
+                <br><br>
+
+                Ça t'ira encore mieux et ça ira
+                parfaitement avec ta beauté. ❤️
+
+                <br><br>
+
+                Je te dis ça parce que je tiens
+                à toi et que j'aimerais que notre
+                relation soit encore plus belle.
+
+
+                <div class="buttons">
+
+                    <button
+                        class="primary"
+                        onclick="showPage('page3')">
+
+                        Ok, j'ai compris ❤️
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 3
+========================= -->
+
+<section
+    class="page"
+    id="page3">
+
+    <div class="content">
+
+        <div class="card">
+
+            <div class="beauty">
+
+                🥰
+
+            </div>
+
+
+            <h2>
+
+                Un petit date,
+                ça te dit ?
+
+            </h2>
+
+
+            <p>
+
+                J'aimerais passer un moment
+                rien qu'avec toi.
+
+                <br><br>
+
+                Pas besoin de quelque chose
+                d'extraordinaire.
+
+                <br><br>
+
+                Juste toi et moi,
+                un peu de temps ensemble,
+                des discussions, des rires
+                et de beaux souvenirs. ❤️
+
+                <br><br>
+
+                Alors...
+
+                <br><br>
+
+                Un date, ça te dit ?
+
+            </p>
+
+
+            <div class="buttons">
+
+                <button
+                    class="primary"
+                    onclick="showPage('page4')">
+
+                    Oui ❤️
+
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="showRefusal()">
+
+                    Non
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="refusal"
+                id="refusal">
+
+                Je respecte ta réponse. ❤️
+
+                <br><br>
+
+                Mais si tu changes d'avis,
+                j'aimerais vraiment partager
+                ce petit moment avec toi.
+
+                <br><br>
+
+                On pourrait simplement discuter,
+                rire, profiter du moment et
+                oublier tout le reste pendant
+                quelques heures.
+
+                <br><br>
+
+                Alors réfléchis encore un peu... 🥹
+
+
+                <div class="buttons">
+
+                    <button
+                        class="primary"
+                        onclick="showPage('page4')">
+
+                        Bon... d'accord ❤️
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 4
+========================= -->
+
+<section
+    class="page"
+    id="page4">
+
+    <div class="content">
+
+        <div class="card">
+
+            <h2>
+
+                Notre petit programme
+
+            </h2>
+
+
+            <p>
+
+                Maintenant, c'est toi qui choisis
+                ce qui te ferait le plus plaisir.
+
+                <br><br>
+
+                Qu'est-ce qui te tente le plus
+                pour notre moment à deux ?
+
+            </p>
+
+
+            <div class="date-options">
+
+
+                <div
+                    class="date-option"
+                    onclick="chooseDate('cinéma')">
+
+                    <div class="date-icon">
+
+                        🎬
+
+                    </div>
+
+                    <strong>
+
+                        Cinéma
+
+                    </strong>
+
+                    Un bon film,
+                    du popcorn et nous deux.
+
+                </div>
+
+
+                <div
+                    class="date-option"
+                    onclick="chooseDate('restaurant')">
+
+                    <div class="date-icon">
+
+                        🍽️
+
+                    </div>
+
+                    <strong>
+
+                        Restaurant
+
+                    </strong>
+
+                    Un bon repas
+                    et une belle discussion.
+
+                </div>
+
+
+                <div
+                    class="date-option"
+                    onclick="chooseDate('pique-nique')">
+
+                    <div class="date-icon">
+
+                        🧺
+
+                    </div>
+
+                    <strong>
+
+                        Pique-nique
+
+                    </strong>
+
+                    Un moment tranquille
+                    en plein air.
+
+                </div>
+
+
+                <div
+                    class="date-option"
+                    onclick="chooseDate('chill')">
+
+                    <div class="date-icon">
+
+                        🥰
+
+                    </div>
+
+                    <strong>
+
+                        Chill à deux
+
+                    </strong>
+
+                    Juste nous deux,
+                    sans pression.
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 5
+========================= -->
+
+<section
+    class="page"
+    id="page5">
+
+    <div class="content">
+
+        <div class="card">
+
+            <div class="beauty">
+
+                ❤️
+
+            </div>
+
+
+            <div class="final-title">
+
+                Merci ma Princess
+
+            </div>
+
+
+            <p id="finalText">
+
+                Merci d'avoir pris le temps
+                de découvrir cette petite surprise.
+
+                <br><br>
+
+                Maintenant, on pourra programmer
+                notre date pour la semaine prochaine
+                et réfléchir ensemble au jour qui
+                nous conviendra le mieux.
+
+                <br><br>
+
+                Le plus important pour moi,
+                c'est simplement de passer
+                un beau moment avec toi.
+
+                <br><br>
+
+                Merci pour ta présence,
+                merci pour ton sourire,
+                et surtout...
+
+                <br><br>
+
+                Merci d'être toi. ❤️
+
+            </p>
+
+
+            <div class="signature">
+
+                Je t'embrasse ❤️
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   OUVRIR LA LETTRE
+========================= */
+
+function openLetter() {
+
+    const intro =
+        document.getElementById(
+            "intro"
+        );
+
+    intro.style.display =
+        "none";
+
+
+    showPage(
+        "page1"
+    );
+
+
+    /* Démarrage de la musique
+       après le clic */
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    const button =
+        document.getElementById(
+            "musicButton"
+        );
+
+
+    music.play()
+
+    .then(
+        function() {
+
+            button.innerHTML =
+                "🎵 Musique activée ❤️";
+
+            button.classList.add(
+                "playing"
+            );
+
+        }
+    )
+
+    .catch(
+        function() {
+
+            console.log(
+                "La musique doit être activée avec le bouton."
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================
+   BOUTON MUSIQUE
+========================= */
+
+function activateMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    const button =
+        document.getElementById(
+            "musicButton"
+        );
+
+
+    if (
+        music.paused
+    ) {
+
+        music.play()
+
+        .then(
+            function() {
+
+                button.innerHTML =
+                    "🎵 Musique activée ❤️";
+
+                button.classList.add(
+                    "playing"
+                );
+
+            }
+        )
+
+        .catch(
+            function() {
+
+                alert(
+                    "Appuie encore une fois sur le bouton pour lancer la musique."
+                );
+
+            }
+        );
+
+    }
+
+    else {
+
+        music.pause();
+
+        button.innerHTML =
+            "🎵 Activer la musique";
+
+        button.classList.remove(
+            "playing"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(
+    pageId
+) {
+
+    const pages =
+        document.querySelectorAll(
+            ".page"
+        );
+
+
+    pages.forEach(
+        function(page) {
+
+            page.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    const target =
+        document.getElementById(
+            pageId
+        );
+
+
+    if (
+        target
+    ) {
+
+        target.classList.add(
+            "active"
+        );
+
+    }
+
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+/* =========================
+   MESSAGE CACHÉ
+========================= */
+
+function showAdvice() {
+
+    document
+        .getElementById(
+            "advice"
+        )
+        .style.display =
+        "block";
+
+}
+
+
+/* =========================
+   REFUS
+========================= */
+
+function showRefusal() {
+
+    document
+        .getElementById(
+            "refusal"
+        )
+        .style.display =
+        "block";
+
+}
+
+
+/* =========================
+   CHOIX DU DATE
+========================= */
+
+function chooseDate(
+    dateType
+) {
+
+    const finalText =
+        document.getElementById(
+            "finalText"
+        );
+
+
+    let description =
+        "";
+
+
+    if (
+        dateType ===
+        "cinéma"
+    ) {
+
+        description =
+            "🎬 Notre choix : une petite séance de cinéma ensemble, avec du popcorn et un bon film.";
+
+    }
+
+    else if (
+        dateType ===
+        "restaurant"
+    ) {
+
+        description =
+            "🍽️ Notre choix : un bon restaurant pour profiter d'un délicieux repas et discuter tranquillement.";
+
+    }
+
+    else if (
+        dateType ===
+        "pique-nique"
+    ) {
+
+        description =
+            "🧺 Notre choix : un joli pique-nique pour profiter du calme et passer du temps ensemble.";
+
+    }
+
+    else {
+
+        description =
+            "🥰 Notre choix : une journée chill, juste tous les deux, sans pression et avec beaucoup de bonne humeur.";
+
+    }
+
+
+    finalText.innerHTML =
+
+        description +
+
+        "<br><br>" +
+
+        "Maintenant, on programme ça pour la semaine prochaine et on réfléchit ensemble au jour qui nous conviendra le mieux. ❤️" +
+
+        "<br><br>" +
+
+        "Le plus important, c'est qu'on puisse profiter de ce moment ensemble.";
+
+
+    showPage(
+        "page5"
+    );
+
+}
+
+
+/* =========================
+   COEURS ANIMÉS
+========================= */
+
+function createHearts() {
+
+    const background =
+        document.getElementById(
+            "background"
+        );
+
+
+    const symbols = [
+
+        "♡",
+
+        "♥",
+
+        "❤",
+
+        "💕"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 20;
+        i++
+    ) {
+
+        const heart =
+            document.createElement(
+                "div"
+            );
+
+
+        heart.className =
+            "heart";
+
+
+        heart.textContent =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+
+        heart.style.left =
+            Math.random() *
+            100 +
+            "%";
+
+
+        heart.style.fontSize =
+            18 +
+            Math.random() *
+            25 +
+            "px";
+
+
+        heart.style.animationDuration =
+            8 +
+            Math.random() *
+            12 +
+            "s";
+
+
+        heart.style.animationDelay =
+            Math.random() *
+            10 +
+            "s";
+
+
+        background.appendChild(
+            heart
+        );
+
+    }
+
+}
+
+
+createHearts();
+
+</script>
+
+
+</body>
+
+</html>
